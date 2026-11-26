@@ -52,7 +52,7 @@ await foto(B, '03_unir_sentinela');
 await B.click('[data-act="unirse"]');
 await B.waitForSelector('text=Paso 1 de 3', { timeout: 15000 });
 paso('el sentinela se unió y abrió la calibración');
-await A.waitForSelector('.banner.c-verde', { timeout: 8000 });
+await A.waitForSelector('text=Se unió', { timeout: 8000 });
 await foto(A, '04_vinculado');
 await foto(B, '05_calibrar_1');
 

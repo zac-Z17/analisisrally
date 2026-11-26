@@ -12,51 +12,53 @@ import androidx.compose.ui.unit.sp
 import ni.uni.nanobots.sentinel.R
 
 /**
- * Paleta de diseno/diseno_app_sentinel.md (modo oscuro), alineada con el logo de Centinel:
- * azul #0A62E8 para las acciones y amarillo #F5C400 como acento de marca.
- * Las advertencias van en naranja para no confundirse con el amarillo de la marca.
+ * Paleta de Centinel: solo los colores del logo (diseno/diseno_app_sentinel.md).
+ * - Negro y grises neutros: fondos.
+ * - Azul #0A62E8: acciones, Centinelas y «todo bien» (vigilando, carga, llamar).
+ * - Amarillo #F5C400: marca, vecinos de confianza y avisos (batería, vibración leve).
+ * - Plateado (las caras claras del logo): receptores.
+ * - Rojo: única excepción, solo para el intento de entrada.
  */
 object Paleta {
-    val Noche = Color(0xFF08101F)
-    val Sup = Color(0xFF0F1A2E)
-    val Sup2 = Color(0xFF17243D)
-    val Borde = Color(0xFF25345A)
-    val Negro = Color(0xFF03060C)
-    val Nav = Color(0xFF0B1527)
-    val AvisoFondo = Color(0xFF1E2C4A)
-    val InterruptorApagado = Color(0xFF34416A)
-    val Txt = Color(0xFFEAF0FB)
-    val Txt2 = Color(0xFF94A3BF)
+    val Noche = Color(0xFF0A0A0C)
+    val Sup = Color(0xFF141518)
+    val Sup2 = Color(0xFF1D1F23)
+    val Borde = Color(0xFF2C2F35)
+    val Negro = Color(0xFF000000)
+    val Nav = Color(0xFF0F1012)
+    val AvisoFondo = Color(0xFF232529)
+    val InterruptorApagado = Color(0xFF3A3D44)
+    val Txt = Color(0xFFF4F5F7)
+    val Txt2 = Color(0xFFA1A6AF)
 
-    /** Azul del logo: botones, interruptores y selección (texto blanco encima, 5,3:1). */
+    /** Azul del logo: botones e interruptores (texto blanco encima, 5,3:1). */
     val Azul = Color(0xFF0A62E8)
 
-    /** Azul claro para íconos y textos sobre fondo oscuro (6:1). */
+    /** Azul claro: íconos, textos y estados «todo bien» sobre negro (6,5:1). */
     val AzulC = Color(0xFF4A90FF)
 
-    /** Amarillo del logo: acento de marca (pestaña activa, foco). Texto encima: Noche. */
+    /** Amarillo del logo: marca, vecinos y avisos. Texto encima: Noche (12:1). */
     val Amarillo = Color(0xFFF5C400)
-    val Cian = Color(0xFF22D3EE)
-    val Violeta = Color(0xFFA78BFA)
-    val Verde = Color(0xFF22C55E)
 
-    /** Advertencias (batería, calor, vibración leve). */
-    val Ambar = Color(0xFFFB923C)
+    /** Plateado de las caras del logo: receptores. */
+    val Plata = Color(0xFFC7CDD6)
 
     /** Solo para intentos de entrada. */
     val Rojo = Color(0xFFFF5A5F)
     val RojoF = Color(0xFFD92D2D)
-    val Gris = Color(0xFF7C89A6)
+    val Gris = Color(0xFF7D828C)
 }
 
 /** Color de cada rol o estado, con su fondo suave. */
 enum class Tono(val color: Color, val fondo: Color) {
+    /** Centinelas y estados «todo bien». */
     AZUL(Paleta.AzulC, Paleta.AzulC.copy(alpha = 0.15f)),
+
+    /** Marca, vecinos de confianza y avisos. */
     AMARILLO(Paleta.Amarillo, Paleta.Amarillo.copy(alpha = 0.14f)),
-    CIAN(Paleta.Cian, Paleta.Cian.copy(alpha = 0.15f)),
-    VIOLETA(Paleta.Violeta, Paleta.Violeta.copy(alpha = 0.16f)),
-    VERDE(Paleta.Verde, Paleta.Verde.copy(alpha = 0.15f)),
-    AMBAR(Paleta.Ambar, Paleta.Ambar.copy(alpha = 0.16f)),
+
+    /** Receptores. */
+    PLATA(Paleta.Plata, Paleta.Plata.copy(alpha = 0.14f)),
     ROJO(Paleta.Rojo, Paleta.Rojo.copy(alpha = 0.14f)),
     GRIS(Paleta.Gris, Paleta.Gris.copy(alpha = 0.16f)),
 }

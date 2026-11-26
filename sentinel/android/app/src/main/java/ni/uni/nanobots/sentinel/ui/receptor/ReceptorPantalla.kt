@@ -70,7 +70,7 @@ fun ReceptorPantalla(vm: ReceptorViewModel = viewModel(factory = fabrica { Recep
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).statusBarsPadding()) {
             Cabecera(titulo, pre = if (ui.pestana == Pestana.INICIO) "Hogar" else null) {
-                if (e.demo) Chip("DEMO", Tono.AMBAR)
+                if (e.demo) Chip("DEMO", Tono.AMARILLO)
                 if (ui.pestana == Pestana.EQUIPOS) IconoBoton(Iconos.Mas, "Vincular equipo", { vm.vincular() }, principal = true)
                 IconoBoton(Iconos.Controles, "Ajustes", vm::abrirAjustes)
             }
@@ -81,7 +81,7 @@ fun ReceptorPantalla(vm: ReceptorViewModel = viewModel(factory = fabrica { Recep
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (conectado == false && !e.demo) {
-                    Banner("Sin conexión con el servicio de alertas. Revisa el internet.", Iconos.SinWifi, Tono.AMBAR)
+                    Banner("Sin conexión con el servicio de alertas. Revisa el internet.", Iconos.SinWifi, Tono.AMARILLO)
                 }
                 when (ui.pestana) {
                     Pestana.INICIO -> PestanaInicio(e, ahora, vm)

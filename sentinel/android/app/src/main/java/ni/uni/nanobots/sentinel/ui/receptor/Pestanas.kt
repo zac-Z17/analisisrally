@@ -104,7 +104,7 @@ fun PestanaInicio(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
                 Text(est.sub, style = Tipo.Sub)
                 Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Chip("${ss.size} CENTINELA${if (ss.size == 1) "" else "S"}", Tono.AZUL)
-                    Chip("${vv.size} VECINO${if (vv.size == 1) "" else "S"}", Tono.VIOLETA)
+                    Chip("${vv.size} VECINO${if (vv.size == 1) "" else "S"}", Tono.AMARILLO)
                 }
             }
         }
@@ -169,7 +169,7 @@ fun PestanaInicio(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
     e.alertas.firstOrNull()?.let { ult ->
         Row(Modifier.padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             val intento = ult.clase == ClaseAlerta.INTENTO
-            Icon(if (intento) Iconos.Alerta else Iconos.Actividad, null, tint = if (intento) Paleta.Rojo else Paleta.Ambar, modifier = Modifier.size(16.dp))
+            Icon(if (intento) Iconos.Alerta else Iconos.Actividad, null, tint = if (intento) Paleta.Rojo else Paleta.Amarillo, modifier = Modifier.size(16.dp))
             Text(
                 "${Formato.fmtHora(ult.t)} · ${nombreClase(ult.clase)} en ${ult.nombre}${ult.que?.let { " (${it.clave})" }.orEmpty()}",
                 style = Tipo.T2,
@@ -194,7 +194,7 @@ private fun FilaSentinela(s: Equipo, e: EstadoApp, ahora: Long, alTocar: () -> U
         Column(horizontalAlignment = Alignment.End) {
             if (s.bat != null) {
                 val baja = s.bat < e.cfg.batMin && !s.carga
-                val color = if (baja) Paleta.Ambar else Paleta.Txt
+                val color = if (baja) Paleta.Amarillo else Paleta.Txt
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     IconoBateria(s.bat, color)
                     Text("${s.bat} %", style = Tipo.T2, color = color)
@@ -226,34 +226,34 @@ fun PestanaEquipos(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
         },
         vacio = "Ninguno todavía.",
     )
-    SeccionTitulo("Receptores", Tono.CIAN, rr.size + 1)
+    SeccionTitulo("Receptores", Tono.PLATA, rr.size + 1)
     ListaTarjeta(
         listOf<@Composable () -> Unit>({
             Fila {
-                IcoCaja(Iconos.Celular, Tono.CIAN, 38.dp, 19.dp)
+                IcoCaja(Iconos.Celular, Tono.PLATA, 38.dp, 19.dp)
                 Column(Modifier.weight(1f)) {
                     Text(e.yo.nombre, style = Tipo.T1)
                     Text("Este equipo", style = Tipo.T2)
                 }
-                if (e.admin) Chip("ADMIN", Tono.CIAN)
+                if (e.admin) Chip("ADMIN", Tono.PLATA)
             }
         }) + rr.map { r ->
             {
                 val icono = if (Regex("comput|lapt|pc", RegexOption.IGNORE_CASE).containsMatchIn(r.nombre)) Iconos.Monitor else Iconos.Celular
-                FilaEquipo(r.nombre, icono, Tono.CIAN, alTocar = { vm.abrirDetalle(r.id) }) {
+                FilaEquipo(r.nombre, icono, Tono.PLATA, alTocar = { vm.abrirDetalle(r.id) }) {
                     val sub = if (!r.demo && ahora - r.visto > 300_000) "Visto ${Formato.hace(r.visto, ahora)}" else "Recibe todas las alertas"
                     Text(sub, style = Tipo.T2)
                 }
             }
         },
     )
-    SeccionTitulo("Vecinos de confianza", Tono.VIOLETA, vv.size)
+    SeccionTitulo("Vecinos de confianza", Tono.AMARILLO, vv.size)
     ListaTarjeta(
         if (vv.isEmpty()) {
             emptyList()
         } else {
             listOf {
-                FilaEquipo(Formato.listaNombres(vv.map { it.nombre }), Iconos.Personas, Tono.VIOLETA, alTocar = { vm.pestana(Pestana.VECINOS) }) {
+                FilaEquipo(Formato.listaNombres(vv.map { it.nombre }), Iconos.Personas, Tono.AMARILLO, alTocar = { vm.pestana(Pestana.VECINOS) }) {
                     Text("Solo reciben alertas fuertes", style = Tipo.T2)
                 }
             }
@@ -299,7 +299,7 @@ fun PestanaHorario(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
             listOf("12 m.", "6 p. m.", "12 a. m.", "6 a. m.", "12 m.").forEach { Text(it, style = Tipo.T2.copy(fontSize = 10.5.sp)) }
         }
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Leyenda(Paleta.Verde, "Carga")
+            Leyenda(Paleta.AzulC, "Carga")
             Leyenda(Paleta.Azul, "Vigilancia")
             Leyenda(Paleta.Txt, "Ahora")
         }
@@ -335,7 +335,7 @@ fun PestanaHorario(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
     }
     Tarjeta {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            IcoCaja(Iconos.Rayo, Tono.VERDE, 34.dp, 17.dp)
+            IcoCaja(Iconos.Rayo, Tono.AZUL, 34.dp, 17.dp)
             Column(Modifier.weight(1f)) {
                 Text("Carga diaria", style = Tipo.T1)
                 Text("${Formato.fmtMin(Formato.aMin(c.cargaIni))} – ${Formato.fmtMin(Formato.aMin(c.cargaFin))}", style = Tipo.T2)
@@ -367,7 +367,7 @@ fun PestanaHorario(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
     }
     Tarjeta(relleno = PaddingValues(horizontal = 14.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            IcoCaja(Iconos.Casa, Tono.VIOLETA, 34.dp, 17.dp)
+            IcoCaja(Iconos.Casa, Tono.AMARILLO, 34.dp, 17.dp)
             Column(Modifier.weight(1f)) {
                 Text("Modo fuera de casa", style = Tipo.T1)
                 Text("Vigila todo el día si la familia sale de viaje", style = Tipo.T2)
@@ -412,7 +412,7 @@ private fun BarraDia(carga: Boolean, cargaIni: String, cargaFin: String, auto: B
                 drawRect(color, Offset(0f, 0f), Size((l + w - 1) * size.width, size.height))
             }
         }
-        if (carga) tramo(cargaIni, cargaFin, Paleta.Verde)
+        if (carga) tramo(cargaIni, cargaFin, Paleta.AzulC)
         if (auto) tramo(inicio, fin, Paleta.Azul)
         val x = pos(d.hour * 60 + d.minute) * size.width
         drawRect(Paleta.Txt, Offset(x - 1.dp.toPx(), 0f), Size(2.dp.toPx(), size.height))
@@ -471,7 +471,7 @@ fun PestanaVecinos(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
             e.pendientes.map { p -> @Composable { FilaPendiente(p, vm) } }
     ListaTarjeta(filas, vacio = "Todavía no tienes vecinos de confianza.")
     Boton(
-        "Invitar vecino", { vm.vincular(Rol.VECINO) }, icono = Iconos.AgregarPersona, estilo = EstiloBoton.VIOLETA,
+        "Invitar vecino", { vm.vincular(Rol.VECINO) }, icono = Iconos.AgregarPersona, estilo = EstiloBoton.AMARILLO,
         habilitado = vv.size + e.pendientes.size < MAX_VECINOS,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -485,7 +485,7 @@ fun PestanaVecinos(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
 @Composable
 private fun FilaVecino(v: Equipo, apagados: Set<String>, ahora: Long, vm: ReceptorViewModel) {
     Fila {
-        IconoLetra(v.nombre, Tono.VIOLETA)
+        IconoLetra(v.nombre, Tono.AMARILLO)
         Column(Modifier.weight(1f)) {
             Text(v.nombre, style = Tipo.T1)
             val visto = if (!v.demo && ahora - v.visto > 300_000) " · visto ${Formato.hace(v.visto, ahora)}" else ""
@@ -503,7 +503,7 @@ private fun FilaPendiente(p: Pendiente, vm: ReceptorViewModel) {
             Text(p.nombre, style = Tipo.T1)
             Text("Falta que se una con el código", style = Tipo.T2)
         }
-        Chip("PENDIENTE", Tono.AMBAR)
+        Chip("PENDIENTE", Tono.AMARILLO)
         IconoBoton(Iconos.Mensaje, "Invitar", { vm.invitarPendiente(p.id) }, tam = 34.dp)
         IconoBoton(Iconos.Basura, "Quitar", { vm.quitarPendiente(p.id) }, tam = 34.dp)
     }
@@ -513,7 +513,7 @@ private fun FilaPendiente(p: Pendiente, vm: ReceptorViewModel) {
 private fun OpcionInvitar(texto: String, icono: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, alTocar: () -> Unit) {
     Tarjeta(modifier, relleno = PaddingValues(vertical = 10.dp, horizontal = 6.dp), alTocar = alTocar) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Icon(icono, null, tint = Paleta.Violeta, modifier = Modifier.size(18.dp))
+            Icon(icono, null, tint = Paleta.Amarillo, modifier = Modifier.size(18.dp))
             Text(texto, style = Tipo.T2.copy(fontSize = 12.sp, color = Paleta.Txt))
         }
     }
@@ -541,8 +541,8 @@ fun NumerosEmergencia() {
                 Fila(alTocar = { llamar(ctx, t) }) {
                     Text(n, style = Tipo.Cuerpo, modifier = Modifier.weight(1f))
                     Text(t, style = Tipo.Mono.copy(fontWeight = FontWeight.SemiBold))
-                    Box(Modifier.size(34.dp).clip(CircleShape).background(Tono.VERDE.fondo), contentAlignment = Alignment.Center) {
-                        Icon(Iconos.Llamar, "Llamar", tint = Paleta.Verde, modifier = Modifier.size(15.dp))
+                    Box(Modifier.size(34.dp).clip(CircleShape).background(Tono.AZUL.fondo), contentAlignment = Alignment.Center) {
+                        Icon(Iconos.Llamar, "Llamar", tint = Paleta.AzulC, modifier = Modifier.size(15.dp))
                     }
                 }
             }
@@ -627,10 +627,10 @@ private fun TarjetaAlerta(a: Alerta, vecinosAvisados: Int, vm: ReceptorViewModel
                 Text(a.nombre + if (a.detalle.isNotBlank()) " · ${a.detalle}" else "", style = Tipo.T2)
                 if (critica) {
                     Row(Modifier.padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (vecinosAvisados > 0) Chip("$vecinosAvisados VECINO(S) AVISADO(S)", Tono.VIOLETA)
+                        if (vecinosAvisados > 0) Chip("$vecinosAvisados VECINO(S) AVISADO(S)", Tono.AMARILLO)
                         when {
                             a.que == Etiqueta.FALSA -> Chip("FALSA ALARMA", Tono.GRIS)
-                            a.resuelta -> Chip("ATENDIDA", Tono.VERDE)
+                            a.resuelta -> Chip("ATENDIDA", Tono.AZUL)
                         }
                     }
                 }
@@ -644,7 +644,7 @@ private fun TarjetaAlerta(a: Alerta, vecinosAvisados: Int, vm: ReceptorViewModel
                                     Modifier
                                         .height(30.dp)
                                         .clip(CircleShape)
-                                        .background(if (on) Paleta.Ambar else Paleta.Sup2)
+                                        .background(if (on) Paleta.Amarillo else Paleta.Sup2)
                                         .clickable(role = Role.RadioButton) { vm.etiquetar(a.mid, k) }
                                         .padding(horizontal = 12.dp),
                                     contentAlignment = Alignment.Center,

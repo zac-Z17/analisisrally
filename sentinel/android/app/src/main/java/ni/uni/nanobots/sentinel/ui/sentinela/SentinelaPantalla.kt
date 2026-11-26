@@ -157,10 +157,10 @@ private fun Principal(e: EstadoApp, vm: SentinelaViewModel) {
             )
         }
         when {
-            !vm.tieneAcelerometro -> Banner("Este celular no tiene acelerómetro: no puede detectar golpes.", Iconos.Alerta, Tono.AMBAR)
+            !vm.tieneAcelerometro -> Banner("Este celular no tiene acelerómetro: no puede detectar golpes.", Iconos.Alerta, Tono.AMARILLO)
             !local.sensoresOk && SystemClock.elapsedRealtime() - inicio > 4_000 ->
-                Banner("No llegan datos de los sensores. Reinicia la app.", Iconos.Alerta, Tono.AMBAR)
-            !vm.tieneGiroscopio -> Banner("Sin giroscopio: detecta golpes, pero no aperturas.", Iconos.Info, Tono.AMBAR)
+                Banner("No llegan datos de los sensores. Reinicia la app.", Iconos.Alerta, Tono.AMARILLO)
+            !vm.tieneGiroscopio -> Banner("Sin giroscopio: detecta golpes, pero no aperturas.", Iconos.Info, Tono.AMARILLO)
         }
         TarjetaPermisos(pantallaCompleta = false)
         if (sirena) Boton("Apagar sirena", vm::apagarSirena, icono = Iconos.Volumen, estilo = EstiloBoton.PELIGRO)
@@ -170,18 +170,18 @@ private fun Principal(e: EstadoApp, vm: SentinelaViewModel) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Tarjeta(Modifier.weight(1f), relleno = PaddingValues(0.dp)) {
                 Dato(local.bat?.let { "$it %" } ?: "—", if (local.carga) "Cargando" else "Batería", Modifier.fillMaxWidth()) {
-                    IconoBateria(local.bat, Paleta.Verde)
+                    IconoBateria(local.bat, Paleta.AzulC)
                 }
             }
             Tarjeta(Modifier.weight(1f), relleno = PaddingValues(0.dp)) {
                 val caliente = local.temp != null && local.temp!! > e.cfg.tempMax
                 Dato(local.temp?.let { "$it °C" } ?: "N/D", "Temperatura", Modifier.fillMaxWidth()) {
-                    Icon(Iconos.Termometro, null, tint = if (caliente) Paleta.Ambar else Paleta.Verde, modifier = Modifier.size(18.dp))
+                    Icon(Iconos.Termometro, null, tint = if (caliente) Paleta.Amarillo else Paleta.AzulC, modifier = Modifier.size(18.dp))
                 }
             }
             Tarjeta(Modifier.weight(1f), relleno = PaddingValues(0.dp)) {
                 Dato(if (conectado == false) "Sin red" else "Bien", "Señal", Modifier.fillMaxWidth()) {
-                    Icon(if (conectado == false) Iconos.SinWifi else Iconos.Wifi, null, tint = if (conectado == false) Paleta.Ambar else Paleta.Verde, modifier = Modifier.size(18.dp))
+                    Icon(if (conectado == false) Iconos.SinWifi else Iconos.Wifi, null, tint = if (conectado == false) Paleta.Amarillo else Paleta.AzulC, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -221,8 +221,8 @@ private fun GraficaVibracion(lecturas: Flow<Lectura>, u: Umbrales) {
     val maximo = muestras.filter { t - it.t < 1_500 }.maxOfOrNull { it.a } ?: 0.0
     val (texto, tono) = when {
         maximo > u.fuerte -> "FUERTE" to Tono.ROJO
-        maximo > u.leve -> "LEVE" to Tono.AMBAR
-        else -> "NORMAL" to Tono.VERDE
+        maximo > u.leve -> "LEVE" to Tono.AMARILLO
+        else -> "NORMAL" to Tono.AZUL
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         EtiquetaSeccion("Vibración en vivo", modifier = Modifier.weight(1f))
@@ -232,7 +232,7 @@ private fun GraficaVibracion(lecturas: Flow<Lectura>, u: Umbrales) {
         val tope = max(u.fuerte * 1.3, 1.5)
         fun y(v: Double) = (size.height - 4f - (v / tope).coerceIn(0.0, 1.0).toFloat() * (size.height - 8f))
         val guion = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
-        listOf(u.leve to Paleta.Ambar, u.fuerte to Paleta.Rojo).forEach { (v, c) ->
+        listOf(u.leve to Paleta.Amarillo, u.fuerte to Paleta.Rojo).forEach { (v, c) ->
             drawLine(c.copy(alpha = 0.5f), Offset(0f, y(v)), Offset(size.width, y(v)), 1.dp.toPx(), pathEffect = guion)
         }
         val camino = Path()
@@ -258,7 +258,7 @@ private fun Calibracion(e: EstadoApp, vm: SentinelaViewModel) {
         Chip("CALIBRACIÓN · ${e.yo.nombre.ifBlank { "CENTINELA" }.uppercase()}", Tono.AZUL, icono = Iconos.Actividad)
         Pasos(cal)
         if (p > 3) {
-            IcoCaja(Iconos.Check, Tono.VERDE, 64.dp, 32.dp)
+            IcoCaja(Iconos.Check, Tono.AZUL, 64.dp, 32.dp)
             Text("¡Listo! Sensibilidad ajustada", style = Tipo.Titulo, textAlign = TextAlign.Center)
             ListaTarjeta(
                 listOf(
@@ -269,7 +269,7 @@ private fun Calibracion(e: EstadoApp, vm: SentinelaViewModel) {
                     {
                         Fila {
                             Text(paso, style = Tipo.Cuerpo, modifier = Modifier.weight(1f))
-                            Text(txt, style = Tipo.Cuerpo, color = if (ok) Paleta.Verde else Paleta.Ambar)
+                            Text(txt, style = Tipo.Cuerpo, color = if (ok) Paleta.AzulC else Paleta.Amarillo)
                         }
                     }
                 },
@@ -303,9 +303,9 @@ private fun Calibracion(e: EstadoApp, vm: SentinelaViewModel) {
             )
         }
         if (!vm.tieneAcelerometro) {
-            Banner("Este celular no tiene acelerómetro. Sigue con los valores de fábrica.", Iconos.Alerta, Tono.AMBAR)
+            Banner("Este celular no tiene acelerómetro. Sigue con los valores de fábrica.", Iconos.Alerta, Tono.AMARILLO)
         } else if (p == 2 && !vm.tieneGiroscopio) {
-            Banner("Este celular no tiene giroscopio: no podrá detectar aperturas, solo golpes.", Iconos.Info, Tono.AMBAR)
+            Banner("Este celular no tiene giroscopio: no podrá detectar aperturas, solo golpes.", Iconos.Info, Tono.AMARILLO)
         }
         Spacer(Modifier.height(12.dp))
         if (!cal.midiendo) Boton(if (p == 1) "Empezar" else "Listo, empezar", { vm.empezarPaso(p) }, icono = Iconos.Play)

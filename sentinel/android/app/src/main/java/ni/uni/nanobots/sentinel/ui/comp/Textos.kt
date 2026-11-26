@@ -28,7 +28,7 @@ fun resumenEstado(cfg: Config, ahora: Long): ResumenEstado {
     return when (Horario.estado(cfg, ahora)) {
         Vigilancia.PAUSA -> {
             val min = max(1, ceil((cfg.pausaHasta - ahora) / 60_000.0).toInt())
-            ResumenEstado(Vigilancia.PAUSA, "En pausa", "Vuelve en $min min", Tono.AMBAR)
+            ResumenEstado(Vigilancia.PAUSA, "En pausa", "Vuelve en $min min", Tono.AMARILLO)
         }
         Vigilancia.VIGILANDO -> {
             val sub = when {
@@ -36,7 +36,7 @@ fun resumenEstado(cfg: Config, ahora: Long): ResumenEstado {
                 cfg.modo == Modo.ON -> "Activada a mano"
                 else -> "Hasta las ${Formato.fmtMin(Formato.aMin(cfg.fin))}"
             }
-            ResumenEstado(Vigilancia.VIGILANDO, "Vigilando", sub, Tono.VERDE)
+            ResumenEstado(Vigilancia.VIGILANDO, "Vigilando", sub, Tono.AZUL)
         }
         Vigilancia.REPOSO -> {
             val pi = Horario.proximoInicio(cfg, ahora)
@@ -73,8 +73,8 @@ fun iconoClase(c: ClaseAlerta): ImageVector = when (c) {
 
 fun tonoClase(c: ClaseAlerta): Tono = when (c) {
     ClaseAlerta.INTENTO -> Tono.ROJO
-    ClaseAlerta.LEVE, ClaseAlerta.BATERIA, ClaseAlerta.CALOR -> Tono.AMBAR
-    ClaseAlerta.TRANQUILA -> Tono.VERDE
+    ClaseAlerta.LEVE, ClaseAlerta.BATERIA, ClaseAlerta.CALOR -> Tono.AMARILLO
+    ClaseAlerta.TRANQUILA -> Tono.AZUL
     else -> Tono.GRIS
 }
 
@@ -87,9 +87,9 @@ fun sinConexion(e: Equipo, ahora: Long) = !e.demo && ahora - e.visto > SIN_CONEX
 /** Estado de un Centinela tal como lo ve un receptor. */
 fun estadoEquipo(e: Equipo, cfg: Config, ahora: Long): Pair<String, Tono> {
     if (sinConexion(e, ahora)) return "Sin conexión" to Tono.GRIS
-    if (!e.sensoresOk) return "Sin datos de sensores" to Tono.AMBAR
-    if (e.temp != null && cfg.avisoTemp && e.temp > cfg.tempMax) return "Muy caliente · ${e.temp} °C" to Tono.AMBAR
-    if (e.bat != null && e.bat < cfg.batMin && !e.carga) return "Batería baja" to Tono.AMBAR
+    if (!e.sensoresOk) return "Sin datos de sensores" to Tono.AMARILLO
+    if (e.temp != null && cfg.avisoTemp && e.temp > cfg.tempMax) return "Muy caliente · ${e.temp} °C" to Tono.AMARILLO
+    if (e.bat != null && e.bat < cfg.batMin && !e.carga) return "Batería baja" to Tono.AMARILLO
     val v = when (e.vig) {
         Vigilancia.VIGILANDO -> "Vigilando"
         Vigilancia.REPOSO -> "En reposo"
@@ -97,8 +97,8 @@ fun estadoEquipo(e: Equipo, cfg: Config, ahora: Long): Pair<String, Tono> {
         null -> "Conectado"
     }
     val tono = when (e.vig) {
-        Vigilancia.VIGILANDO -> Tono.VERDE
-        Vigilancia.PAUSA -> Tono.AMBAR
+        Vigilancia.VIGILANDO -> Tono.AZUL
+        Vigilancia.PAUSA -> Tono.AMARILLO
         else -> Tono.GRIS
     }
     return (if (e.carga) "$v · cargando" else v) to tono

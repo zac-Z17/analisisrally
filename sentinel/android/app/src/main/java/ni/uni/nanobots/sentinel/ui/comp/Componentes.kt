@@ -122,7 +122,7 @@ fun Fila(
     )
 }
 
-enum class EstiloBoton { PRINCIPAL, SECUNDARIO, VIOLETA, PELIGRO, BLANCO, OSCURO, BORDE, TEXTO }
+enum class EstiloBoton { PRINCIPAL, SECUNDARIO, AMARILLO, PELIGRO, BLANCO, OSCURO, BORDE, TEXTO }
 
 @Composable
 fun Boton(
@@ -137,7 +137,7 @@ fun Boton(
     val (fondo, color, borde) = when (estilo) {
         EstiloBoton.PRINCIPAL -> Triple(Paleta.Azul, Color.White, null)
         EstiloBoton.SECUNDARIO -> Triple(Paleta.Sup2, Paleta.Txt, Paleta.Borde)
-        EstiloBoton.VIOLETA -> Triple(Paleta.Violeta, Paleta.Noche, null)
+        EstiloBoton.AMARILLO -> Triple(Paleta.Amarillo, Paleta.Noche, null)
         EstiloBoton.PELIGRO -> Triple(Tono.ROJO.fondo, Paleta.Rojo, Paleta.Rojo.copy(alpha = 0.35f))
         EstiloBoton.BLANCO -> Triple(Color.White, Color(0xFFB42020), null)
         EstiloBoton.OSCURO -> Triple(Color.Black.copy(alpha = 0.24f), Color.White, null)

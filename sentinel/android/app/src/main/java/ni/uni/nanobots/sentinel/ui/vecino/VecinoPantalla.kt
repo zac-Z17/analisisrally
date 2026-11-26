@@ -58,7 +58,7 @@ fun VecinoPantalla(vm: ReceptorViewModel = viewModel(factory = fabrica { Recepto
     val intentos = e.alertas.filter { it.clase == ClaseAlerta.INTENTO }.take(5)
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Cabecera(e.yo.nombre, pre = "Vecino de confianza") { Chip("VECINO", Tono.VIOLETA) }
+        Cabecera(e.yo.nombre, pre = "Vecino de confianza") { Chip("VECINO", Tono.AMARILLO) }
         Column(
             Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -78,7 +78,7 @@ fun VecinoPantalla(vm: ReceptorViewModel = viewModel(factory = fabrica { Recepto
                     }
                 }
             }
-            if (e.yo.id in e.cfg.vecinosOff) Banner("La familia pausó tus alertas.", Iconos.Info, Tono.AMBAR)
+            if (e.yo.id in e.cfg.vecinosOff) Banner("La familia pausó tus alertas.", Iconos.Info, Tono.AMARILLO)
             EtiquetaSeccion("Intentos de entrada recientes")
             ListaTarjeta(
                 intentos.map { a ->

@@ -105,7 +105,7 @@ private fun HojaVincular(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
             vinc.rol,
             vm::rolVinculo,
         )
-        if (e.demo) Banner("En la demostración no se vinculan equipos reales.", Iconos.Info, Tono.AMBAR)
+        if (e.demo) Banner("En la demostración no se vinculan equipos reales.", Iconos.Info, Tono.AMARILLO)
         Tarjeta(relleno = PaddingValues(18.dp)) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 CodigoQr(vm.enlaceUnir(vinc))
@@ -155,15 +155,15 @@ private fun HojaVincular(e: EstadoApp, ahora: Long, vm: ReceptorViewModel) {
                     }.onFailure { vm.avisar("No se pudo abrir WhatsApp") }
                 },
                 icono = Iconos.Mensaje,
-                estilo = EstiloBoton.VIOLETA,
+                estilo = EstiloBoton.AMARILLO,
             )
         }
         if (vinc.unidos.isNotEmpty()) {
             val nombres = vinc.unidos.map { e.equipos[it]?.nombre ?: "equipo" }
-            Banner("Se ${if (nombres.size > 1) "unieron" else "unió"}: ${Formato.listaNombres(nombres)}", Iconos.Check, Tono.VERDE)
+            Banner("Se ${if (nombres.size > 1) "unieron" else "unió"}: ${Formato.listaNombres(nombres)}", Iconos.Check, Tono.AZUL)
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                Punto(Paleta.Verde)
+                Punto(Paleta.AzulC)
                 Text("Esperando al equipo nuevo…", style = Tipo.T2.copy(fontSize = 13.sp))
             }
         }
@@ -305,6 +305,6 @@ private fun HojaContacto(vm: ReceptorViewModel) {
         Campo("Nombre", nombre, { nombre = it }, "Doña Marta")
         Campo("Teléfono (para WhatsApp)", tel, { tel = it }, "+505 8888 8888", mono = true, teclado = KeyboardType.Phone, maximo = 20)
         Campo("Referencia", ref, { ref = it }, "Casa de al lado")
-        Boton("Agregar", { vm.agregarPendiente(nombre, tel, ref) }, icono = Iconos.AgregarPersona, estilo = EstiloBoton.VIOLETA)
+        Boton("Agregar", { vm.agregarPendiente(nombre, tel, ref) }, icono = Iconos.AgregarPersona, estilo = EstiloBoton.AMARILLO)
     }
 }

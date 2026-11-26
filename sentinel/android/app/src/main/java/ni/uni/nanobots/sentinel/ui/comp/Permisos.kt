@@ -74,9 +74,9 @@ fun TarjetaPermisos(pantallaCompleta: Boolean) {
             .onFailure { runCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))) } }
     }
 
-    Tarjeta(borde = Paleta.Ambar.copy(alpha = 0.35f)) {
+    Tarjeta(borde = Paleta.Amarillo.copy(alpha = 0.35f)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Iconos.Info, null, tint = Paleta.Ambar, modifier = Modifier.size(18.dp))
+            Icon(Iconos.Info, null, tint = Paleta.Amarillo, modifier = Modifier.size(18.dp))
             Text("Para que la alarma llegue con la app cerrada", style = Tipo.T1)
         }
         Spacer(Modifier.height(10.dp))

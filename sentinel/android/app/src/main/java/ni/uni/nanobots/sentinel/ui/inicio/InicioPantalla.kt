@@ -137,7 +137,7 @@ private fun Bienvenida(rol: Rol, vm: InicioViewModel) {
             rol == Rol.SENTINELA,
         ) { vm.elegirRol(Rol.SENTINELA) }
         TarjetaRol(
-            Tono.CIAN, Iconos.Campana, "RECEPTOR", "Receptor",
+            Tono.PLATA, Iconos.Campana, "RECEPTOR", "Receptor",
             "Recibe las alertas: tu celular, la tablet o la computadora de la casa.",
             rol == Rol.RECEPTOR,
         ) { vm.elegirRol(Rol.RECEPTOR) }
@@ -146,8 +146,8 @@ private fun Bienvenida(rol: Rol, vm: InicioViewModel) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(Iconos.Personas, null, tint = Paleta.Violeta, modifier = Modifier.size(18.dp))
-            Text("Me invitaron como vecino de confianza", style = Tipo.T1.copy(fontSize = 14.sp), color = Paleta.Violeta)
+            Icon(Iconos.Personas, null, tint = Paleta.Amarillo, modifier = Modifier.size(18.dp))
+            Text("Me invitaron como vecino de confianza", style = Tipo.T1.copy(fontSize = 14.sp), color = Paleta.Amarillo)
         }
     }
 }
@@ -221,7 +221,7 @@ private fun Unir(f: FormInicio, union: EstadoUnion, vm: InicioViewModel) {
             when {
                 crear -> Boton("Crear hogar", vm::crearHogar, icono = Iconos.Casa)
                 f.rol == Rol.SENTINELA -> Boton("Unir al hogar", vm::unirse, icono = Iconos.EscudoOk, habilitado = !esperando)
-                f.rol == Rol.VECINO -> Boton("Unirme como vecino", vm::unirse, icono = Iconos.Personas, estilo = EstiloBoton.VIOLETA, habilitado = !esperando)
+                f.rol == Rol.VECINO -> Boton("Unirme como vecino", vm::unirse, icono = Iconos.Personas, estilo = EstiloBoton.AMARILLO, habilitado = !esperando)
                 else -> Boton("Unirme al hogar", vm::unirse, icono = Iconos.Campana, habilitado = !esperando)
             }
         },

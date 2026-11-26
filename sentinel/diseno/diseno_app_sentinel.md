@@ -19,8 +19,8 @@ Es **una sola app con dos modos**. Al abrirla por primera vez, el usuario elige 
 | Rol | Qué equipo es | Qué hace | Color | Ícono |
 |---|---|---|---|---|
 | **Sentinela** (emisor) | El celular viejo, en el soporte atornillado a la puerta o ventana | Solo detecta y envía alertas | Azul `#4C8DFF` | Escudo |
-| **Receptor** | El celular, la tablet o la computadora de la familia | Recibe alertas, pausa la vigilancia y cambia ajustes | Cian `#22D3EE` | Celular o campana |
-| **Vecino de confianza** | El celular del vecino | Solo recibe las alertas fuertes de esa casa | Violeta `#A78BFA` | Personas |
+| **Receptor** | El celular, la tablet o la computadora de la familia | Recibe alertas, pausa la vigilancia y cambia ajustes | Plateado `#C7CDD6` | Celular o campana |
+| **Vecino de confianza** | El celular del vecino | Solo recibe las alertas fuertes de esa casa | Amarillo `#F5C400` | Personas |
 
 - Todos los equipos de una casa forman un **hogar**, por ejemplo «Mi casa».
 - El primer receptor que crea el hogar es el **administrador**: vincula equipos, quita equipos y cambia ajustes.
@@ -28,29 +28,24 @@ Es **una sola app con dos modos**. Al abrirla por primera vez, el usuario elige 
 
 ## 2. Paleta de colores
 
-La app usa **modo oscuro por defecto**: se usa de noche y en celulares viejos, y la pantalla oscura gasta menos batería y no deslumbra. Todos los colores se revisaron para que el texto se lea bien (contraste WCAG AA).
+La app usa **solo los colores del logo de Centinel**: negro, azul, amarillo y el plateado de sus caras claras. Va en **modo oscuro**: se usa de noche y en celulares viejos, y la pantalla oscura gasta menos batería y no deslumbra. Todos los colores pasan el contraste WCAG AA.
 
 | Nombre | Hex | Uso |
 |---|---|---|
-| Noche | `#08101F` | Fondo de la app |
-| Superficie | `#0F1A2E` | Tarjetas |
-| Superficie 2 | `#17243D` | Campos, botones secundarios |
-| Borde | `#25345A` | Líneas y bordes de tarjetas |
-| Texto | `#EAF0FB` | Texto principal |
-| Texto suave | `#94A3BF` | Texto secundario |
-| **Azul del logo** | `#0A62E8` (botones) / `#4A90FF` (íconos y texto) | Acciones principales, interruptores y Centinelas |
-| **Amarillo del logo** | `#F5C400` (texto encima: `#08101F`) | Acento de marca: pestaña activa, foco de campos y logo. Nunca para estados |
-| Cian | `#22D3EE` | Receptores |
-| Violeta | `#A78BFA` | Vecinos de confianza |
-| Verde | `#22C55E` | «Vigilando», todo bien, carga |
-| Naranja (atención) | `#FB923C` | Atención: batería baja, calor, vibración leve. Es naranja para no confundirse con el amarillo de la marca |
-| Rojo | `#FF5A5F` (texto) / `#D92D2D` (fondo) | Intento de entrada; fondo de la pantalla de alerta |
+| Negro | `#0A0A0C` | Fondo de la app (la pantalla del Centinela, negro puro `#000000`) |
+| Superficie | `#141518` | Tarjetas |
+| Superficie 2 | `#1D1F23` | Campos, botones secundarios |
+| Borde | `#2C2F35` | Líneas y bordes de tarjetas |
+| Texto | `#F4F5F7` | Texto principal |
+| Texto suave | `#A1A6AF` | Texto secundario |
+| **Azul del logo** | `#0A62E8` (botones) / `#4A90FF` (íconos y texto) | Acciones, Centinelas y estados «todo bien»: vigilando, carga, llamar |
+| **Amarillo del logo** | `#F5C400` (texto encima: negro) | Marca (logo, pestaña activa, foco), vecinos de confianza y avisos: batería, calor, vibración leve |
+| **Plateado del logo** | `#C7CDD6` | Receptores |
+| Rojo | `#FF5A5F` (texto) / `#D92D2D` (fondo) | **Única excepción:** solo el intento de entrada y su pantalla de alarma |
 
-**Regla de colores:** el rojo **solo** se usa para alertas de intento de entrada. Si aparece en otros lugares, pierde fuerza. El amarillo es solo de la marca (logo, pestaña activa y foco); los estados usan verde, naranja, rojo y gris.
+**Regla de colores:** el rojo **solo** se usa para alertas de intento de entrada. Si aparece en otros lugares, pierde fuerza. Nada de cian, violeta ni verde neón: el «todo bien» es azul y los avisos son amarillos.
 
-**Actualización (nov. 2026):** la paleta se alineó con el logo de Centinel (azul `#0A62E8` y amarillo `#F5C400`). Los contrastes sobre el fondo son de 6:1 o más para textos e íconos, y de 5,3:1 para el texto blanco sobre los botones azules.
-
-**Modo claro (opcional, para el día):** fondo `#F4F6FB`, tarjetas `#FFFFFF`, texto `#0E1526`, texto suave `#5B6680`, azul `#2563EB`.
+**Modo claro (opcional, para el día):** fondo `#F6F6F4`, tarjetas `#FFFFFF`, texto `#0A0A0C`, texto suave `#5C6068`, azul `#0A62E8` y amarillo `#F5C400` solo como acento (nunca texto amarillo sobre blanco).
 
 **Tipografías** (todas de Google Fonts):
 
@@ -117,7 +112,7 @@ Los **Ajustes** se abren con el ícono de controles, arriba a la derecha de Inic
 
   | Estado | Color | Texto de ejemplo |
   |---|---|---|
-  | Vigilando | Verde | «Hasta las 4:00 a. m.» |
+  | Vigilando | Azul | «Hasta las 4:00 a. m.» |
   | En reposo | Gris | «Se activa a las 11:00 p. m.» |
   | En pausa | Ámbar | «Vuelve en 8 min» |
   | ¡Alerta! | Rojo | — |
@@ -133,8 +128,8 @@ Los **Ajustes** se abren con el ícono de controles, arriba a la derecha de Inic
 
 - **Tres bloques, cada uno con su color:**
   - **Sentinelas · emisores** (azul);
-  - **Receptores** (cian), donde el administrador lleva la etiqueta «ADMIN»;
-  - **Vecinos de confianza** (violeta).
+  - **Receptores** (plateado), donde el administrador lleva la etiqueta «ADMIN»;
+  - **Vecinos de confianza** (amarillo).
 - **Botón +** arriba, que lleva a la pantalla Vincular (pantalla 2).
 - **Detalle de un Sentinela**, al tocarlo:
   - nombre y lugar (puerta o ventana);
@@ -152,7 +147,7 @@ Los **Ajustes** se abren con el ícono de controles, arriba a la derecha de Inic
 
 ### 4.3 Horario (pantalla 6)
 
-- **Barra «Así queda tu día»:** muestra 24 horas, de mediodía a mediodía, con la **carga en verde** y la **vigilancia en azul**.
+- **Barra «Así queda tu día»:** muestra 24 horas, de mediodía a mediodía, con la **carga en amarillo** y la **vigilancia en azul**.
 - **Tarjeta Vigilancia:**
   - interruptor para activarla;
   - **Empieza 11:00 p. m.** y **Termina 4:00 a. m.** (selector de hora);
@@ -168,7 +163,7 @@ Los **Ajustes** se abren con el ícono de controles, arriba a la derecha de Inic
 ### 4.4 Vecinos (pantalla 7)
 
 - **Texto de arriba:** «Reciben la alerta solo cuando alguien intenta entrar. Puedes agregar hasta 5.»
-- **Lista de vecinos:** inicial en un círculo violeta, nombre, referencia («Casa de al lado», «Enfrente») e interruptor «recibe alertas».
+- **Lista de vecinos:** inicial en un círculo amarillo, nombre, referencia («Casa de al lado», «Enfrente») e interruptor «recibe alertas».
   - Si el vecino aún no aceptó, aparece la etiqueta **PENDIENTE**.
 - **Botón «Invitar vecino»:** se puede invitar por **WhatsApp** (envía un enlace), **código QR** o **contactos**.
 - **Números de emergencia de Nicaragua**, con botón para llamar:
@@ -187,7 +182,7 @@ Los **Ajustes** se abren con el ícono de controles, arriba a la derecha de Inic
   | Intento de entrada | Rojo | «Golpes fuertes y la puerta se abrió», con la etiqueta «2 VECINOS AVISADOS» |
   | Vibración leve | Ámbar | Lleva la pregunta **«¿Qué fue?»**: Lluvia · Viento · Animal · Fui yo. **Esto enseña al sistema a no dar falsas alarmas** |
   | Sistema | Ámbar o gris | Batería baja, sin conexión, calor |
-  | Noche tranquila | Verde | «Vigilancia completa sin intentos» |
+  | Noche tranquila | Azul | «Vigilancia completa sin intentos» |
 
 ### 4.6 Ajustes (desde el ícono de Inicio)
 
@@ -218,7 +213,7 @@ No tiene pestañas: es **una sola pantalla**, porque el celular está atornillad
   - etiqueta «SENTINELA · EMISOR»;
   - nombre: «Ventana cocina»;
   - hogar y tipo de conexión.
-- **Centro:** el anillo de estado y **VIGILANDO** en verde (o EN REPOSO en gris, o CARGANDO en verde con un rayo), con «hasta las 4:00 a. m.».
+- **Centro:** el anillo de estado y **VIGILANDO** en azul (o EN REPOSO en gris, o CARGANDO en azul con un rayo), con «hasta las 4:00 a. m.».
 - **Vibración en vivo:** una línea pequeña que se mueve, con la etiqueta NORMAL, LEVE o FUERTE.
 - **Tres datos:** batería, temperatura y señal.
 - **Abajo:**
@@ -275,8 +270,8 @@ Diseña una app móvil llamada "Sentinel" (Android). Convierte un celular viejo 
 Una sola app con dos modos: "Sentinela" (emisor, el celular viejo) y "Receptor" (celular, tablet o computadora de la familia que recibe las alertas). Los vecinos de confianza reciben solo alertas fuertes.
 Público: familias de Nicaragua de cualquier nivel económico. Todo el texto en español de Nicaragua, frases cortas y claras.
 Estilo: modo oscuro, moderno, limpio, confiable; tarjetas con esquinas de 18 px, botones grandes de 48 px de alto, íconos de línea redondeados.
-Colores: fondo #08101F, tarjetas #0F1A2E, campos #17243D, bordes #25345A, texto #EAF0FB, texto secundario #94A3BF.
-Azul del logo #0A62E8 para botones principales y #4A90FF para íconos y Centinelas; amarillo del logo #F5C400 como acento de marca (pestaña activa, foco); cian #22D3EE para Receptores; violeta #A78BFA para Vecinos; verde #22C55E para "Vigilando"; naranja #FB923C para avisos (batería, calor); rojo #FF5A5F y fondo #D92D2D solo para alertas de intento de entrada.
+Colores: solo los del logo. Fondo negro #0A0A0C, tarjetas #141518, campos #1D1F23, bordes #2C2F35, texto #F4F5F7, texto secundario #A1A6AF.
+Azul del logo #0A62E8 para botones y #4A90FF para íconos, Centinelas y "Vigilando"; amarillo del logo #F5C400 para la marca, la pestaña activa, los Vecinos y los avisos (batería, calor); plateado #C7CDD6 para Receptores; rojo #FF5A5F y fondo #D92D2D solo para alertas de intento de entrada.
 Tipografías: Sora para títulos, Inter para textos, JetBrains Mono para códigos y números de teléfono.
 Barra de navegación inferior del Receptor con 5 pestañas: Inicio, Equipos, Horario, Vecinos, Alertas.
 ```
@@ -315,7 +310,7 @@ Pantalla "Horario". Tarjeta "Así queda tu día" con una barra horizontal de 24 
 
 **7. Vecinos**
 ```
-Pantalla "Vecinos de confianza". Texto: "Reciben la alerta solo cuando alguien intenta entrar. Puedes agregar hasta 5." Lista: Doña Marta (Casa de al lado, interruptor encendido), Don José (Enfrente, interruptor encendido), Karla (Invitación enviada…, etiqueta ámbar PENDIENTE); cada uno con su inicial en un círculo violeta. Botón violeta "Invitar vecino" y tres opciones pequeñas: WhatsApp, Código QR, Contactos. Sección "NÚMEROS DE EMERGENCIA": Policía Nacional 118, Bomberos 115, Cruz Roja 128, cada uno con un botón verde redondo de llamar. Barra inferior con Vecinos activo.
+Pantalla "Vecinos de confianza". Texto: "Reciben la alerta solo cuando alguien intenta entrar. Puedes agregar hasta 5." Lista: Doña Marta (Casa de al lado, interruptor encendido), Don José (Enfrente, interruptor encendido), Karla (Invitación enviada…, etiqueta ámbar PENDIENTE); cada uno con su inicial en un círculo amarillo. Botón violeta "Invitar vecino" y tres opciones pequeñas: WhatsApp, Código QR, Contactos. Sección "NÚMEROS DE EMERGENCIA": Policía Nacional 118, Bomberos 115, Cruz Roja 128, cada uno con un botón verde redondo de llamar. Barra inferior con Vecinos activo.
 ```
 
 **8. Alertas**
