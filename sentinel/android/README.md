@@ -12,12 +12,24 @@ Escanea el QR con el celular o abre el enlace. Es **permanente**: siempre descar
 
 Versiones anteriores: [centinel-android-v0.2.0](https://github.com/zac-Z17/analisisrally/releases/tag/centinel-android-v0.2.0) y [sentinel-android-v0.1.0](https://github.com/zac-Z17/analisisrally/releases/tag/sentinel-android-v0.1.0).
 
+### Llave de firma de Centinel (desde la 0.3.0)
+
+Desde la versión 0.3.0 la app se firma con la llave propia **`centinel-firma.jks`** (alias `centinel`). La tiene el equipo y **no se sube al repositorio**: `.gitignore` ignora los archivos `*.jks`. Todas las versiones nuevas deben firmarse con ella; si no, Android no las instala encima y hay que desinstalar y volver a vincular.
+
+Firmar un APK ya compilado (desde la carpeta de `build-tools` del SDK de Android):
+
+```bash
+apksigner sign --ks centinel-firma.jks --ks-key-alias centinel --out Centinel-prueba.apk app/build/outputs/apk/debug/app-debug.apk
+```
+
+La contraseña la pide al firmar. Guárdenla junto a la llave, en un lugar privado (no en el repo ni en grupos públicos).
+
 ### Publicar una versión nueva (para que el QR la descargue)
 
 Háganlo **siempre desde la misma computadora**. Android solo acepta la actualización si el APK está firmado con la misma llave que la versión instalada, y la llave de depuración es distinta en cada computadora. Si cambia la llave, hay que desinstalar la app y volver a vincular los equipos.
 
 1. Suban `versionCode` y `versionName` en `app/build.gradle.kts`.
-2. Compilen y copien el APK con el nombre fijo `Centinel-prueba.apk`:
+2. Compilen, y **fírmenlo con `centinel-firma.jks`** (ver arriba) con el nombre fijo `Centinel-prueba.apk`:
    - Windows: `gradlew.bat assembleDebug`, luego `copy app\build\outputs\apk\debug\app-debug.apk Centinel-prueba.apk`
    - Mac o Linux: `./gradlew assembleDebug`, luego `cp app/build/outputs/apk/debug/app-debug.apk Centinel-prueba.apk`
 3. Publíquenla como **versión normal, no preliminar**, para que el enlace permanente la encuentre:
