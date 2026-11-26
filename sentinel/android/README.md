@@ -4,11 +4,28 @@ Es la versión Android del prototipo web (`../prototipo-web/index.html`), hecha 
 
 ## Descargar la versión de prueba
 
-Escanea el QR con el celular o abre el enlace:
+Escanea el QR con el celular o abre el enlace. Es **permanente**: siempre descarga la última versión publicada.
 
 <img src="qr_descarga.png" width="180" alt="QR para descargar Centinel">
 
-**Enlace:** https://github.com/zac-Z17/analisisrally/releases/download/centinel-android-v0.2.0/Centinel-prueba.apk (página de la versión: [centinel-android-v0.2.0](https://github.com/zac-Z17/analisisrally/releases/tag/centinel-android-v0.2.0))
+**Enlace:** https://github.com/zac-Z17/analisisrally/releases/latest/download/Centinel-prueba.apk
+
+Versiones anteriores: [centinel-android-v0.2.0](https://github.com/zac-Z17/analisisrally/releases/tag/centinel-android-v0.2.0) y [sentinel-android-v0.1.0](https://github.com/zac-Z17/analisisrally/releases/tag/sentinel-android-v0.1.0).
+
+### Publicar una versión nueva (para que el QR la descargue)
+
+Háganlo **siempre desde la misma computadora**. Android solo acepta la actualización si el APK está firmado con la misma llave que la versión instalada, y la llave de depuración es distinta en cada computadora. Si cambia la llave, hay que desinstalar la app y volver a vincular los equipos.
+
+1. Suban `versionCode` y `versionName` en `app/build.gradle.kts`.
+2. Compilen y copien el APK con el nombre fijo `Centinel-prueba.apk`:
+   - Windows: `gradlew.bat assembleDebug`, luego `copy app\build\outputs\apk\debug\app-debug.apk Centinel-prueba.apk`
+   - Mac o Linux: `./gradlew assembleDebug`, luego `cp app/build/outputs/apk/debug/app-debug.apk Centinel-prueba.apk`
+3. Publíquenla como **versión normal, no preliminar**, para que el enlace permanente la encuentre:
+   ```bash
+   gh release create centinel-android-v0.3.0 Centinel-prueba.apk --title "Centinel Android 0.3.0" --notes "Colores del logo: negro, azul y amarillo." --latest
+   ```
+   También se puede hacer en GitHub → Releases → *Draft a new release*: suban el archivo, **no marquen «Set as a pre-release»** y dejen marcado «Set as the latest release».
+4. En cada celular: escaneen el QR, descarguen e instalen **encima** de la app que ya tienen. Se conservan el hogar y los equipos vinculados.
 
 **Al instalarla:**
 1. Abre el archivo descargado y permite «instalar apps de este origen».
