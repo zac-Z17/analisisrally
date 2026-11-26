@@ -118,7 +118,7 @@ private fun BarraInferior(actual: Pestana, nuevas: Int, alElegir: (Pestana) -> U
                     Pestana.ALERTAS -> Iconos.Campana
                 }
                 val activa = p == actual
-                val color = if (activa) Paleta.AzulC else Paleta.Txt2
+                val color = if (activa) Paleta.Amarillo else Paleta.Txt2
                 Column(
                     Modifier
                         .weight(1f)
@@ -132,7 +132,7 @@ private fun BarraInferior(actual: Pestana, nuevas: Int, alElegir: (Pestana) -> U
                             Modifier
                                 .size(56.dp, 30.dp)
                                 .clip(CircleShape)
-                                .background(if (activa) Tono.AZUL.fondo else Color.Transparent),
+                                .background(if (activa) Tono.AMARILLO.fondo else Color.Transparent),
                             contentAlignment = Alignment.Center,
                         ) { Icon(icono, p.titulo, tint = color, modifier = Modifier.size(21.dp)) }
                         if (p == Pestana.ALERTAS && nuevas > 0) {

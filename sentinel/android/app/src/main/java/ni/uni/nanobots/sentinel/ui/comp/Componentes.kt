@@ -375,7 +375,7 @@ fun Campo(
             onValueChange = { alCambiar(it.take(maximo)) },
             singleLine = true,
             textStyle = estilo,
-            cursorBrush = SolidColor(Paleta.AzulC),
+            cursorBrush = SolidColor(Paleta.Amarillo),
             keyboardOptions = KeyboardOptions(keyboardType = teclado ?: if (numerico || codigo) KeyboardType.NumberPassword else KeyboardType.Text),
             modifier = Modifier
                 .fillMaxWidth()
@@ -387,7 +387,7 @@ fun Campo(
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Paleta.Sup2)
-                        .border(1.dp, if (foco) Paleta.AzulC else Paleta.Borde, RoundedCornerShape(12.dp))
+                        .border(1.dp, if (foco) Paleta.Amarillo else Paleta.Borde, RoundedCornerShape(12.dp))
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                     contentAlignment = if (codigo) Alignment.Center else Alignment.CenterStart,
                 ) {

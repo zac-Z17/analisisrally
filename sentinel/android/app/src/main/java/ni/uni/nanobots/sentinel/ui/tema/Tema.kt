@@ -11,24 +11,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import ni.uni.nanobots.sentinel.R
 
-/** Paleta de diseno/diseno_app_sentinel.md (modo oscuro). */
+/**
+ * Paleta de diseno/diseno_app_sentinel.md (modo oscuro), alineada con el logo de Centinel:
+ * azul #0A62E8 para las acciones y amarillo #F5C400 como acento de marca.
+ * Las advertencias van en naranja para no confundirse con el amarillo de la marca.
+ */
 object Paleta {
-    val Noche = Color(0xFF0B1220)
-    val Sup = Color(0xFF131C2E)
-    val Sup2 = Color(0xFF1C2740)
-    val Borde = Color(0xFF2A3654)
-    val Negro = Color(0xFF04070D)
-    val Nav = Color(0xFF0E1628)
-    val AvisoFondo = Color(0xFF24304D)
-    val InterruptorApagado = Color(0xFF3A4566)
+    val Noche = Color(0xFF08101F)
+    val Sup = Color(0xFF0F1A2E)
+    val Sup2 = Color(0xFF17243D)
+    val Borde = Color(0xFF25345A)
+    val Negro = Color(0xFF03060C)
+    val Nav = Color(0xFF0B1527)
+    val AvisoFondo = Color(0xFF1E2C4A)
+    val InterruptorApagado = Color(0xFF34416A)
     val Txt = Color(0xFFEAF0FB)
     val Txt2 = Color(0xFF94A3BF)
-    val Azul = Color(0xFF2F6FEB)
-    val AzulC = Color(0xFF4C8DFF)
+
+    /** Azul del logo: botones, interruptores y selección (texto blanco encima, 5,3:1). */
+    val Azul = Color(0xFF0A62E8)
+
+    /** Azul claro para íconos y textos sobre fondo oscuro (6:1). */
+    val AzulC = Color(0xFF4A90FF)
+
+    /** Amarillo del logo: acento de marca (pestaña activa, foco). Texto encima: Noche. */
+    val Amarillo = Color(0xFFF5C400)
     val Cian = Color(0xFF22D3EE)
     val Violeta = Color(0xFFA78BFA)
     val Verde = Color(0xFF22C55E)
-    val Ambar = Color(0xFFF5A524)
+
+    /** Advertencias (batería, calor, vibración leve). */
+    val Ambar = Color(0xFFFB923C)
 
     /** Solo para intentos de entrada. */
     val Rojo = Color(0xFFFF5A5F)
@@ -39,6 +52,7 @@ object Paleta {
 /** Color de cada rol o estado, con su fondo suave. */
 enum class Tono(val color: Color, val fondo: Color) {
     AZUL(Paleta.AzulC, Paleta.AzulC.copy(alpha = 0.15f)),
+    AMARILLO(Paleta.Amarillo, Paleta.Amarillo.copy(alpha = 0.14f)),
     CIAN(Paleta.Cian, Paleta.Cian.copy(alpha = 0.15f)),
     VIOLETA(Paleta.Violeta, Paleta.Violeta.copy(alpha = 0.16f)),
     VERDE(Paleta.Verde, Paleta.Verde.copy(alpha = 0.15f)),

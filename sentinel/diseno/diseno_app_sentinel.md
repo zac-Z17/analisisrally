@@ -32,20 +32,23 @@ La app usa **modo oscuro por defecto**: se usa de noche y en celulares viejos, y
 
 | Nombre | Hex | Uso |
 |---|---|---|
-| Noche | `#0B1220` | Fondo de la app |
-| Superficie | `#131C2E` | Tarjetas |
-| Superficie 2 | `#1C2740` | Campos, botones secundarios |
-| Borde | `#2A3654` | Líneas y bordes de tarjetas |
+| Noche | `#08101F` | Fondo de la app |
+| Superficie | `#0F1A2E` | Tarjetas |
+| Superficie 2 | `#17243D` | Campos, botones secundarios |
+| Borde | `#25345A` | Líneas y bordes de tarjetas |
 | Texto | `#EAF0FB` | Texto principal |
 | Texto suave | `#94A3BF` | Texto secundario |
-| **Azul Sentinel** | `#2F6FEB` (botones) / `#4C8DFF` (íconos y texto) | Color de la marca, botones principales y Sentinelas |
+| **Azul del logo** | `#0A62E8` (botones) / `#4A90FF` (íconos y texto) | Acciones principales, interruptores y Centinelas |
+| **Amarillo del logo** | `#F5C400` (texto encima: `#08101F`) | Acento de marca: pestaña activa, foco de campos y logo. Nunca para estados |
 | Cian | `#22D3EE` | Receptores |
 | Violeta | `#A78BFA` | Vecinos de confianza |
 | Verde | `#22C55E` | «Vigilando», todo bien, carga |
-| Ámbar | `#F5A524` | Atención: batería baja, calor, vibración leve |
+| Naranja (atención) | `#FB923C` | Atención: batería baja, calor, vibración leve. Es naranja para no confundirse con el amarillo de la marca |
 | Rojo | `#FF5A5F` (texto) / `#D92D2D` (fondo) | Intento de entrada; fondo de la pantalla de alerta |
 
-**Regla de colores:** el rojo **solo** se usa para alertas de intento de entrada. Si aparece en otros lugares, pierde fuerza.
+**Regla de colores:** el rojo **solo** se usa para alertas de intento de entrada. Si aparece en otros lugares, pierde fuerza. El amarillo es solo de la marca (logo, pestaña activa y foco); los estados usan verde, naranja, rojo y gris.
+
+**Actualización (nov. 2026):** la paleta se alineó con el logo de Centinel (azul `#0A62E8` y amarillo `#F5C400`). Los contrastes sobre el fondo son de 6:1 o más para textos e íconos, y de 5,3:1 para el texto blanco sobre los botones azules.
 
 **Modo claro (opcional, para el día):** fondo `#F4F6FB`, tarjetas `#FFFFFF`, texto `#0E1526`, texto suave `#5B6680`, azul `#2563EB`.
 
@@ -272,8 +275,8 @@ Diseña una app móvil llamada "Sentinel" (Android). Convierte un celular viejo 
 Una sola app con dos modos: "Sentinela" (emisor, el celular viejo) y "Receptor" (celular, tablet o computadora de la familia que recibe las alertas). Los vecinos de confianza reciben solo alertas fuertes.
 Público: familias de Nicaragua de cualquier nivel económico. Todo el texto en español de Nicaragua, frases cortas y claras.
 Estilo: modo oscuro, moderno, limpio, confiable; tarjetas con esquinas de 18 px, botones grandes de 48 px de alto, íconos de línea redondeados.
-Colores: fondo #0B1220, tarjetas #131C2E, campos #1C2740, bordes #2A3654, texto #EAF0FB, texto secundario #94A3BF.
-Azul Sentinel #2F6FEB para botones principales y #4C8DFF para íconos y Sentinelas; cian #22D3EE para Receptores; violeta #A78BFA para Vecinos; verde #22C55E para "Vigilando"; ámbar #F5A524 para avisos (batería, calor); rojo #FF5A5F y fondo #D92D2D solo para alertas de intento de entrada.
+Colores: fondo #08101F, tarjetas #0F1A2E, campos #17243D, bordes #25345A, texto #EAF0FB, texto secundario #94A3BF.
+Azul del logo #0A62E8 para botones principales y #4A90FF para íconos y Centinelas; amarillo del logo #F5C400 como acento de marca (pestaña activa, foco); cian #22D3EE para Receptores; violeta #A78BFA para Vecinos; verde #22C55E para "Vigilando"; naranja #FB923C para avisos (batería, calor); rojo #FF5A5F y fondo #D92D2D solo para alertas de intento de entrada.
 Tipografías: Sora para títulos, Inter para textos, JetBrains Mono para códigos y números de teléfono.
 Barra de navegación inferior del Receptor con 5 pestañas: Inicio, Equipos, Horario, Vecinos, Alertas.
 ```
